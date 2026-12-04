@@ -20,39 +20,6 @@ export function useIsSupportAgent(userId: string | undefined) {
   return isAgent;
 }
 
-/** Simple synthesized looping hold tune. Returns a stop function. */
-export function startHoldMusic(): () => void {
-  const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-  const ctx = new AC();
-  const master = ctx.createGain();
-  master.gain.value = 0.08;
-  master.connect(ctx.destination);
-  const melody = [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 1046, 988, 784, 659, 587];
-  const bass = [131, 131, 147, 147, 131, 131, 175, 165];
-  let step = 0;
-  const beat = 0.28;
-  const tick = () => {
-    const t = ctx.currentTime;
-    const note = (freq: number, dur: number, type: OscillatorType, vol: number) => {
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = type;
-      o.frequency.value = freq;
-      g.gain.setValueAtTime(vol, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      o.connect(g).connect(master);
-      o.start(t);
-      o.stop(t + dur);
-    };
-    note(melody[step % melody.length], beat * 0.9, 'triangle', 0.9);
-    if (step % 2 === 0) note(bass[(step / 2) % bass.length], beat * 1.8, 'sine', 0.7);
-    step++;
-  };
-  tick();
-  const id = window.setInterval(tick, beat * 1000);
-  return () => { window.clearInterval(id); ctx.close().catch(() => {}); };
-}
-
 const levelOf = (an: AnalyserNode, buf: Uint8Array<ArrayBuffer>) => {
   an.getByteTimeDomainData(buf);
   let sum = 0;
@@ -81,7 +48,6 @@ export function useVoiceCall(callId: string | null, role: CallRole, active: bool
   const localStreamRef = useRef<MediaStream | null>(null);
   const mutedRef = useRef(false);
   const holdRef = useRef(false);
-  const stopMusicRef = useRef<(() => void) | null>(null);
   const onRemoteEndRef = useRef(onRemoteEnd);
   onRemoteEndRef.current = onRemoteEnd;
 
@@ -93,11 +59,7 @@ export function useVoiceCall(callId: string | null, role: CallRole, active: bool
     holdRef.current = on;
     applyMic();
     setPhase(on ? 'on_hold' : 'live');
-    if (role === 'user') {
-      if (on && !stopMusicRef.current) stopMusicRef.current = startHoldMusic();
-      if (!on && stopMusicRef.current) { stopMusicRef.current(); stopMusicRef.current = null; }
-    }
-  }, [role]);
+  }, []);
 
   useEffect(() => {
     if (!callId || !active) return;
@@ -196,7 +158,6 @@ export function useVoiceCall(callId: string | null, role: CallRole, active: bool
       disposed = true;
       window.clearInterval(readyTimer);
       window.clearInterval(levelTimer);
-      stopMusicRef.current?.(); stopMusicRef.current = null;
       localStreamRef.current?.getTracks().forEach(t => t.stop());
       localStreamRef.current = null;
       pc.close();

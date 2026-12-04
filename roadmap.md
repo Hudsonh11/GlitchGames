@@ -25,3 +25,9 @@
 - [x] Verify live checkout creation.
 - [x] Completely remove Battle Pass purchasing, rewards, admin controls and references.
 - [x] Make extra custom animations and add them
+
+# Support hold music
+- [ ] Play randomized, non-controllable muffled hold music from the 13 uploaded tracks while waiting for an agent and on hold, with a "Now Playing" song title indicator.
+
+# UI cleanup & bug fixes
+- [ ] Audit the site visually on desktop and mobile, fix broken UI, sizing issues, clutter, and any code/UI bugs.

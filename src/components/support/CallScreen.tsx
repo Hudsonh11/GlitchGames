@@ -19,6 +19,7 @@ interface Props {
   showHold?: boolean;
   onHold?: () => void;
   onResume?: () => void;
+  nowPlaying?: string | null;
 }
 
 const MicBox = ({ label, sub, level, muted, onClick, dim }: { label: string; sub?: string | null; level: number; muted?: boolean; onClick?: () => void; dim?: boolean }) => (
@@ -88,6 +89,18 @@ const CallScreen: React.FC<Props> = (p) => {
         {p.phase === 'live' && <span className="w-2 h-2 rounded-full bg-success animate-pulse" />}
         {status}
       </div>
+      {p.nowPlaying && (p.phase === 'connecting' || p.phase === 'on_hold') && (
+        <div
+          aria-live="polite"
+          className="flex items-center gap-2.5 rounded-xl border border-primary/25 bg-primary/10 px-3.5 py-2 text-xs select-none"
+        >
+          <Music className="w-4 h-4 text-primary shrink-0 animate-pulse" />
+          <div className="min-w-0 flex-1">
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Now Playing</span>
+            <span className="block font-medium text-foreground truncate">{p.nowPlaying}</span>
+          </div>
+        </div>
+      )}
       <div className="flex gap-4">
         <MicBox label={p.myLabel} level={p.localLevel} muted={p.muted} onClick={p.onToggleMute} />
         <MicBox label={p.otherLabel} sub={p.otherName} level={p.remoteLevel} dim={p.phase === 'connecting' || p.phase === 'on_hold'} />

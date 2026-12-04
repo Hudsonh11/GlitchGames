@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useGame } from '@/contexts/GameContext';
 import { AGENT_PRESENCE_CHANNEL, endCallRecord, useVoiceCall } from '@/lib/supportCall';
+import { useHoldMusic } from '@/lib/holdMusic';
 import CallScreen from './CallScreen';
 
 type Stage = 'checking' | 'no_agents' | 'calling' | 'ended';
@@ -30,6 +31,9 @@ const UserSupportCall: React.FC<{ onExit: () => void }> = ({ onExit }) => {
 
   const finish = () => { callIdRef.current = null; setStage('ended'); setAnswered(false); };
   const call = useVoiceCall(callId, 'user', answered, finish);
+  const currentPhase = answered ? call.phase : 'connecting';
+  const shouldPlayHoldMusic = stage === 'calling' && (currentPhase === 'connecting' || currentPhase === 'on_hold');
+  const nowPlaying = useHoldMusic(shouldPlayHoldMusic);
 
   const start = async () => {
     if (!userId) return;
@@ -126,7 +130,7 @@ const UserSupportCall: React.FC<{ onExit: () => void }> = ({ onExit }) => {
       myLabel="You"
       otherLabel="Support"
       otherName={agentName}
-      phase={answered ? call.phase : 'connecting'}
+      phase={currentPhase}
       waitingText="Ringing support…"
       error={call.error}
       muted={call.muted}
@@ -134,6 +138,7 @@ const UserSupportCall: React.FC<{ onExit: () => void }> = ({ onExit }) => {
       localLevel={call.localLevel}
       remoteLevel={call.remoteLevel}
       onEnd={hangUp}
+      nowPlaying={nowPlaying}
     />
   );
 };
