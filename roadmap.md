@@ -27,7 +27,13 @@
 - [x] Make extra custom animations and add them
 
 # Support hold music
-- [ ] Play randomized, non-controllable muffled hold music from the 13 uploaded tracks while waiting for an agent and on hold, with a "Now Playing" song title indicator.
+- [x] Play randomized, non-controllable muffled hold music from the 13 uploaded tracks while waiting for an agent and on hold, with a "Now Playing" song title indicator.
 
 # UI cleanup & bug fixes
 - [ ] Audit the site visually on desktop and mobile, fix broken UI, sizing issues, clutter, and any code/UI bugs.
+
+# Custom fonts
+- [ ] Create multiple original custom fonts tailored for different parts of the site (display/brand, arcade scores/badges, UI headings) and integrate them cleanly.
+
+# Legal pages & links
+- [ ] Create a dedicated, detailed Legal page (Terms of Service, Privacy Policy, Cookie Notice, Subscription & Billing Terms) and link it from account/login, settings, subscription checkout, and footer.
