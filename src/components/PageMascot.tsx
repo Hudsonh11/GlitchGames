@@ -11,8 +11,8 @@ const PageMascot = forwardRef<HTMLDivElement>((_, ref) => {
   const seg = pathname.split("/")[1] || "home";
   const slot = `page:${KNOWN.has(seg) ? seg : "not-found"}`;
   return (
-    <div ref={ref} className="fixed bottom-24 right-4 z-30 opacity-90 animate-fade-in">
-      <MascotAnimation key={slot} slot={slot} size={72} className="sm:!h-24 sm:!w-24" />
+    <div ref={ref} className="fixed bottom-4 left-4 z-30 opacity-85 pointer-events-none select-none animate-fade-in">
+      <MascotAnimation key={slot} slot={slot} size={52} className="sm:!h-16 sm:!w-16" />
     </div>
   );
 });

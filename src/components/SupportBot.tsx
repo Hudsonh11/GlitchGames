@@ -118,40 +118,33 @@ const SupportBot = () => {
       {/* Floating Button with enhanced design */}
       <Button
         onClick={() => setIsOpen(!isOpen)}
+        aria-label={isOpen ? "Close assistant" : "Open Pixel Assistant and Live Support"}
         className={cn(
-          "fixed bottom-6 right-6 z-50 h-16 w-16 rounded-full shadow-2xl transition-all duration-500 group",
+          "fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 h-14 w-14 rounded-full shadow-xl transition-all duration-300 group",
           "bg-gradient-to-br from-primary via-secondary to-accent hover:from-secondary hover:via-primary hover:to-accent",
           "border-2 border-primary/30 hover:border-primary/60",
-          isOpen ? "rotate-180 scale-95" : "hover:scale-110 animate-pulse-glow"
+          isOpen ? "rotate-180 scale-95" : "hover:scale-105"
         )}
         size="icon"
       >
         <div className="relative">
           {isOpen ? (
-            <X className="h-7 w-7 transition-transform duration-300" />
+            <X className="h-6 w-6 transition-transform duration-300" />
           ) : (
             <>
-              <Bot className="h-7 w-7 transition-transform duration-300 group-hover:scale-110" />
-              <Sparkles className="absolute -top-1 -right-1 h-4 w-4 text-warning animate-pulse" />
+              <Bot className="h-6 w-6 transition-transform duration-300 group-hover:scale-110" />
+              <Sparkles className="absolute -top-1 -right-1 h-3.5 w-3.5 text-warning animate-pulse" />
             </>
           )}
         </div>
-        
-        {/* Pulse rings */}
-        {!isOpen && (
-          <>
-            <span className="absolute inset-0 rounded-full bg-primary/30 animate-ping" />
-            <span className="absolute inset-0 rounded-full bg-primary/20 animate-pulse" style={{ animationDelay: '0.5s' }} />
-          </>
-        )}
       </Button>
 
       {/* Chat Window with enhanced design */}
       {isOpen && (
         <div className={cn(
-          "fixed bottom-24 right-6 z-50 w-[380px] max-w-[calc(100vw-3rem)] rounded-3xl",
+          "fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-50 w-[min(380px,calc(100vw-2rem))] max-h-[min(560px,calc(100dvh-6.5rem))] flex flex-col overflow-hidden rounded-3xl",
           "border-2 border-primary/30 bg-card/95 backdrop-blur-xl shadow-2xl",
-          "animate-in slide-in-from-bottom-8 fade-in zoom-in-95 duration-500"
+          "animate-in slide-in-from-bottom-6 fade-in zoom-in-95 duration-300"
         )}>
           {/* Header with gradient */}
           <div className="relative overflow-hidden rounded-t-3xl">

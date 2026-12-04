@@ -82,7 +82,7 @@ const CallScreen: React.FC<Props> = (p) => {
 
   return (
     <div className="flex flex-col gap-5 p-5">
-      <div className={cn('text-center text-sm font-medium flex items-center justify-center gap-2',
+      <div className={cn('text-center text-sm font-tech flex items-center justify-center gap-2',
         p.error ? 'text-destructive' : p.phase === 'live' ? 'text-success' : 'text-muted-foreground')}>
         {p.phase === 'on_hold' && <Music className="w-4 h-4 animate-pulse" />}
         {p.phase === 'connecting' && !p.error && <span className="w-2 h-2 rounded-full bg-warning animate-pulse" />}
@@ -96,8 +96,8 @@ const CallScreen: React.FC<Props> = (p) => {
         >
           <Music className="w-4 h-4 text-primary shrink-0 animate-pulse" />
           <div className="min-w-0 flex-1">
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Now Playing</span>
-            <span className="block font-medium text-foreground truncate">{p.nowPlaying}</span>
+            <span className="block font-arcade text-[10px] uppercase tracking-wider text-primary">Now Playing</span>
+            <span className="block font-tech text-sm text-foreground truncate">{p.nowPlaying}</span>
           </div>
         </div>
       )}

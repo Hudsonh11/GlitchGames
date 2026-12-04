@@ -14,7 +14,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['Space Grotesk', 'sans-serif'],
+        brand: ['GlitchDisplay', 'Space Grotesk', 'sans-serif'],
+        display: ['GlitchDisplay', 'Space Grotesk', 'sans-serif'],
+        arcade: ['GlitchArcade', 'monospace'],
+        tech: ['GlitchTech', 'Space Grotesk', 'sans-serif'],
         body: ['DM Sans', 'sans-serif'],
       },
       colors: {
@@ -93,8 +96,8 @@ export default {
           to: { height: "0" },
         },
         "pulse-glow": {
-          "0%, 100%": { opacity: "1", filter: "brightness(1)" },
-          "50%": { opacity: "0.8", filter: "brightness(1.2)" },
+          "0%, 100%": { opacity: "0.75", transform: "scale(1)" },
+          "50%": { opacity: "1", transform: "scale(1.04)" },
         },
         "float": {
           "0%, 100%": { transform: "translateY(0)" },
