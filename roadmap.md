@@ -33,7 +33,9 @@
 - [ ] Audit the site visually on desktop and mobile, fix broken UI, sizing issues, clutter, and any code/UI bugs.
 
 # Custom fonts
-- [ ] Create multiple original custom fonts tailored for different parts of the site (display/brand, arcade scores/badges, UI headings) and integrate them cleanly.
+- [ ] Rebuild the display font from the supplied continuous-loop reference, with matching lowercase letters, tabular numerals, punctuation, currency and gaming symbols.
+- [ ] Add regular and bold weights, preserve semantic theme colours, and verify desktop/mobile typography.
+- [ ] Create a portable handoff pack with a specimen image, copy-ready redesign prompt and font files for use in other chats.
 
 # Legal pages & links
 - [ ] Create a dedicated, detailed Legal page (Terms of Service, Privacy Policy, Cookie Notice, Subscription & Billing Terms) and link it from account/login, settings, subscription checkout, and footer.

@@ -14,9 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        brand: ['GlitchDisplay', 'Space Grotesk', 'sans-serif'],
-        display: ['GlitchDisplay', 'Space Grotesk', 'sans-serif'],
-        arcade: ['GlitchArcade', 'monospace'],
+        brand: ['Glitch Loop', 'Space Grotesk', 'sans-serif'],
+        display: ['Glitch Loop', 'Space Grotesk', 'sans-serif'],
+        arcade: ['Glitch Loop', 'Space Grotesk', 'sans-serif'],
         tech: ['GlitchTech', 'Space Grotesk', 'sans-serif'],
         body: ['DM Sans', 'sans-serif'],
       },
