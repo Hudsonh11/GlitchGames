@@ -33,9 +33,8 @@
 - [ ] Audit the site visually on desktop and mobile, fix broken UI, sizing issues, clutter, and any code/UI bugs.
 
 # Custom fonts
-- [ ] Rebuild the display font from the supplied continuous-loop reference, with matching lowercase letters, tabular numerals, punctuation, currency and gaming symbols.
-- [ ] Add regular and bold weights, preserve semantic theme colours, and verify desktop/mobile typography.
-- [ ] Create a portable handoff pack with a specimen image, copy-ready redesign prompt and font files for use in other chats.
+- [x] Revert the site to its standard fonts: Space Grotesk for headings, brand, scores and labels, DM Sans for body text.
+- [ ] Optional: re-introduce custom lettering later from the Glitch Loop kit if the owner wants it back.
 
 # Legal pages & links
 - [ ] Create a dedicated, detailed Legal page (Terms of Service, Privacy Policy, Cookie Notice, Subscription & Billing Terms) and link it from account/login, settings, subscription checkout, and footer.

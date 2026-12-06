@@ -14,10 +14,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        brand: ['Glitch Loop', 'Space Grotesk', 'sans-serif'],
-        display: ['Glitch Loop', 'Space Grotesk', 'sans-serif'],
-        arcade: ['Glitch Loop', 'Space Grotesk', 'sans-serif'],
-        tech: ['GlitchTech', 'Space Grotesk', 'sans-serif'],
+        brand: ['Space Grotesk', 'sans-serif'],
+        display: ['Space Grotesk', 'sans-serif'],
+        arcade: ['Space Grotesk', 'sans-serif'],
+        tech: ['Space Grotesk', 'sans-serif'],
         body: ['DM Sans', 'sans-serif'],
       },
       colors: {

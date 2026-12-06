@@ -2,38 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: 'Glitch Loop';
-  src: url('/__l5e/assets-v1/b92a25b9-7b58-4ce8-8f93-a54f64c8c774/GlitchLoop.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Glitch Loop';
-  src: url('/__l5e/assets-v1/cfc1d88e-67d2-45a9-b25e-28230d52eb58/GlitchLoopBold.woff2') format('woff2');
-  font-weight: 600 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'GlitchArcade';
-  src: url('/__l5e/assets-v1/f51355c2-757a-4758-b3b0-cece4084e62a/GlitchArcade.woff') format('woff');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'GlitchTech';
-  src: url('/__l5e/assets-v1/559c2f28-9bc7-49a1-a0ac-f402f8c3782b/GlitchTech.woff') format('woff');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 @layer base {
   :root {
     --background: 240 15% 6%;
@@ -103,9 +71,9 @@
     --shadow-glow: 0 0 30px hsl(var(--primary) / 0.2), 0 0 60px hsl(var(--primary) / 0.1);
 
     /* Fonts */
-    --font-display: 'Glitch Loop', 'Space Grotesk', sans-serif;
-    --font-arcade: 'Glitch Loop', 'Space Grotesk', sans-serif;
-    --font-tech: 'GlitchTech', 'Space Grotesk', sans-serif;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-arcade: 'Space Grotesk', sans-serif;
+    --font-tech: 'Space Grotesk', sans-serif;
     --font-body: 'DM Sans', sans-serif;
 
     --sidebar-background: 240 15% 6%;
@@ -132,14 +100,6 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-  }
-
-  .font-brand, .font-display, .font-arcade {
-    font-variant-numeric: lining-nums tabular-nums;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
   }
 }
 
