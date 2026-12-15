@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import GameFullscreenFrame from '@/components/GameFullscreenFrame';
 import { useParams, Navigate, Link } from 'react-router-dom';
 import BlockBlast from '@/components/games/BlockBlast';
 import ClickerGame from '@/components/games/ClickerGame';
@@ -311,9 +312,9 @@ const Game: React.FC = () => {
             <GameTimer />
           </div>
 
-          <div className={id === 'city-wreck-3d' ? "w-full" : "flex justify-center rounded-2xl overflow-hidden border border-border bg-card p-4"}>
+          <GameFullscreenFrame key={id} title={gameData.title}>
             <GameScoreBridge gameId={id ?? ""} component={GameComponent} />
-          </div>
+          </GameFullscreenFrame>
 
 
           {/* Next game suggestion */}

@@ -6,3 +6,6 @@
 
 - City Wreck 3D uses PlayCanvas rendering with a fixed-step cannon-es world; React only receives throttled HUD snapshots so physics stays independent of UI renders.
 - City Wreck dev previews expose window.__game with getState, sim, fire, setWeapon, setVehicle and setGraphicsMode; reuse these for deterministic software-renderer checks.
+
+- All game routes use GameFullscreenFrame for native fullscreen with a viewport fallback, keeping children mounted so toggling preserves play state.
+- Visible site branding imports owner-provided CDN asset pointers; the browser favicon is a separately sized local PNG.

@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import featureArt from '@/assets/block-puzzle-feature.jpg';
+import brandBanner from '@/assets/glitch-games-banner.png.asset.json';
 import fruitSliceArt from '@/assets/fruit-slice-feature.jpg';
 import geometryDashArt from '@/assets/geometry-dash-feature.jpg';
 import pacManArt from '@/assets/pac-man-feature.jpg';
@@ -433,8 +434,11 @@ const Index: React.FC = () => {
       />
       <Navbar />
 
+      <div className="site-brand-banner container mx-auto max-w-6xl px-4 pt-20 pb-4">
+        <img src={brandBanner.url} alt="Glitch Games — crowned controller banner" width={1920} height={768} className="w-full h-auto rounded-2xl" />
+      </div>
       <section
-        className="arcade-feature relative mt-16 overflow-hidden"
+        className="arcade-feature relative overflow-hidden"
         onMouseEnter={() => setHeroPaused(true)}
         onMouseLeave={() => setHeroPaused(false)}
       >
@@ -452,7 +456,7 @@ const Index: React.FC = () => {
           />
         ))}
         <div className="feature-scrim absolute inset-0 pointer-events-none" />
-        <div className="container mx-auto relative z-10 px-4 sm:px-8 flex flex-col justify-end sm:justify-center min-h-[460px] sm:min-h-[440px] py-10 sm:py-14">
+        <div className="container mx-auto relative z-10 px-4 sm:px-8 flex flex-col justify-end sm:justify-center min-h-[360px] sm:min-h-[340px] py-8 sm:py-10">
           <div className={`transition-all duration-300 ${heroFading ? 'opacity-0 translate-y-3' : 'opacity-100 translate-y-0'}`}>
             <div className="flex items-center gap-2 mb-5 text-hero-muted text-xs"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> GLITCH GAMES <span className="opacity-50">/</span> FEATURED PICK</div>
             <h1 className="font-display text-4xl sm:text-5xl font-bold text-hero-foreground mb-4">{hero.title}<span className="text-primary">.</span></h1>
@@ -478,7 +482,7 @@ const Index: React.FC = () => {
           </div>
         </div>
       </section>
-      <section className="px-4 border-b border-border/60">
+      <section className="px-4 py-6 border-b border-border/60">
         <div className="container mx-auto flex flex-wrap items-center justify-between gap-4">
           <div><p className="font-display font-semibold text-lg">{isLoggedIn && user ? `Welcome back, ${user.username}` : 'Your next favourite starts here'}</p><p className="text-xs text-muted-foreground mt-1">Arcade classics, new challenges, and a little friendly competition.</p></div>
           <QuickPlayButton games={games} isLoggedIn={isLoggedIn} />
@@ -504,7 +508,7 @@ const Index: React.FC = () => {
       <section className="py-4 px-4 relative z-10">
         <div className="container mx-auto max-w-6xl space-y-6">
           <ContinuePlaying />
-          <RecommendedForYou />
+          {showMore && <RecommendedForYou />}
         </div>
       </section>
 
@@ -606,7 +610,7 @@ const Index: React.FC = () => {
       </section>}
 
       {/* ═══ NEW THIS WEEK ═══ */}
-      <section className="py-12 px-4 relative z-10">
+      {showMore && <section className="py-12 px-4 relative z-10">
         <div className="container mx-auto max-w-6xl">
           <SectionHeader icon={Rocket} title="New This Week" subtitle="Fresh games just added to the library" iconColor="text-success"
             action={<Link to="/#games"><Button variant="outline" size="sm" className="gap-1">View All <ArrowRight className="w-4 h-4" /></Button></Link>} />
@@ -629,7 +633,7 @@ const Index: React.FC = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Maintenance Banner */}
       {gamesShutdown && (
@@ -641,7 +645,7 @@ const Index: React.FC = () => {
       )}
 
       {/* ═══ ALL GAMES LIBRARY ═══ */}
-      <section id="games" className="py-16 px-4 relative">
+      <section id="games" className="py-8 px-4 relative">
         <UltraParticles count={8} className="opacity-30" />
         <div className="container mx-auto max-w-6xl relative z-10">
           <SectionHeader icon={Gamepad2} title="Game Library" subtitle={`${games.length} games available — choose your adventure!`} />

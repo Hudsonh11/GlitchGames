@@ -10,6 +10,7 @@ import Notifications from '@/components/Notifications';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger, DropdownMenuLabel } from '@/components/ui/dropdown-menu';
 import { ALL_GAMES } from '@/lib/gamesCatalog';
 import ThemeMenu from '@/components/ThemeMenu';
+import brandLogo from '@/assets/glitch-games-logo.png.asset.json';
 
 const allGames = ALL_GAMES;
 
@@ -55,13 +56,10 @@ const Navbar: React.FC = () => {
       <div className="container mx-auto max-w-[1400px] px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center transition-all relative overflow-hidden">
-              <Gamepad2 className="w-6 h-6 text-primary-foreground relative z-10" />
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-foreground/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-            </div>
+          <Link to="/" className="flex items-center gap-2 group shrink-0">
+            <img src={brandLogo.url} alt="Glitch Games logo" width={44} height={44} className="brand-logo h-11 w-11 object-contain shrink-0" />
             <div className="block">
-              <span className="font-display text-sm sm:text-lg font-bold text-foreground leading-none animate-glitch">
+              <span className="font-display text-sm sm:text-lg font-bold text-foreground leading-none">
                 GLITCH GAMES
               </span>
 

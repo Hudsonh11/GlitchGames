@@ -43,3 +43,9 @@
 - [x] Connect the PlayCanvas city game, HUD, minimap, weapons, vehicles and touch controls.
 - [x] Register it in the library, search and leaderboard with standard score rewards.
 - [ ] Verify rendering, destruction, graphics switching and mobile layout.
+
+# Branding and fullscreen update
+- [x] Place the supplied logo in navigation/footer and banner on the homepage; update the favicon.
+- [x] Simplify homepage discovery and add restrained UI motion.
+- [x] Add a shared fullscreen control to every playable game without changing game rules.
+- [ ] Verify desktop/mobile branding and fullscreen entry/exit.
