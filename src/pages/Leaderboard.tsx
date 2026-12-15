@@ -115,6 +115,7 @@ const games = [
   { id: 'bomb-defuse', name: 'Bomb Defuse', category: 'Brain' },
   { id: 'code-breaker', name: 'Code Breaker', category: 'Brain' },
   { id: 'orbit-dodge', name: 'Orbit Dodge', category: 'Arcade' },
+  { id: 'city-wreck-3d', name: 'City Wreck 3D', category: 'Destruction' },
   { id: 'speed-sort', name: 'Speed Sort', category: 'Skill' },
   { id: 'ring-ball', name: 'Ring Ball', category: 'Arcade' },
 ];

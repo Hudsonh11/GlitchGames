@@ -99,5 +99,6 @@ export const ALL_GAMES = [
   { id: 'bomb-defuse', title: 'Bomb Defuse', category: 'Brain', rating: 4.8, color: 'hsl(0, 85%, 55%)' },
   { id: 'code-breaker', title: 'Code Breaker', category: 'Brain', rating: 4.7, color: 'hsl(210, 90%, 55%)' },
   { id: 'orbit-dodge', title: 'Orbit Dodge', category: 'Arcade', rating: 4.8, color: 'hsl(260, 90%, 60%)' },
+  { id: 'city-wreck-3d', title: 'City Wreck 3D', category: 'Destruction', rating: 4.8, color: 'var(--primary)' },
   { id: 'speed-sort', title: 'Speed Sort', category: 'Skill', rating: 4.6, color: 'hsl(140, 70%, 50%)' },
 ];

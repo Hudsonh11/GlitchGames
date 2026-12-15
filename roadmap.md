@@ -38,3 +38,8 @@
 
 # Legal pages & links
 - [ ] Create a dedicated, detailed Legal page (Terms of Service, Privacy Policy, Cookie Notice, Subscription & Billing Terms) and link it from account/login, settings, subscription checkout, and footer.
+
+# City Wreck 3D
+- [x] Connect the PlayCanvas city game, HUD, minimap, weapons, vehicles and touch controls.
+- [x] Register it in the library, search and leaderboard with standard score rewards.
+- [ ] Verify rendering, destruction, graphics switching and mobile layout.

@@ -99,6 +99,7 @@ import BombDefuse from '@/components/games/BombDefuse';
 import CodeBreaker from '@/components/games/CodeBreaker';
 import OrbitDodge from '@/components/games/OrbitDodge';
 import SpeedSort from '@/components/games/SpeedSort';
+import CityWreck3D from '@/components/games/CityWreck3D';
 import RingBall from '@/components/games/RingBall';
 import { useGame } from '@/contexts/GameContext';
 import { usePlusStatus } from '@/hooks/usePlusStatus';
@@ -217,6 +218,7 @@ const games: Record<string, { component: React.FC<any>; title: string; category:
   'code-breaker': { component: CodeBreaker, title: 'Code Breaker', category: 'Brain' },
   'orbit-dodge': { component: OrbitDodge, title: 'Orbit Dodge', category: 'Arcade' },
   'speed-sort': { component: SpeedSort, title: 'Speed Sort', category: 'Skill' },
+  'city-wreck-3d': { component: CityWreck3D, title: 'City Wreck 3D', category: 'Destruction' },
 };
 
 const PLUS_GAMES = new Set(['guess-the-person', 'tanks', 'ultra-blitz', 'soap-carving']);
@@ -309,8 +311,8 @@ const Game: React.FC = () => {
             <GameTimer />
           </div>
 
-          <div className="flex justify-center rounded-2xl overflow-hidden border border-border bg-card p-4">
-            <GameScoreBridge gameId={id!} component={GameComponent} />
+          <div className={id === 'city-wreck-3d' ? "w-full" : "flex justify-center rounded-2xl overflow-hidden border border-border bg-card p-4"}>
+            <GameScoreBridge gameId={id ?? ""} component={GameComponent} />
           </div>
 
 

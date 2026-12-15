@@ -3,3 +3,6 @@
 - Shared visual styling uses global semantic tokens and existing forwardRef controls; this preserves theming and animation compatibility.
 - The homepage prioritizes featured play and the game library, with secondary discovery sections behind the existing expansion control; this keeps games easy to reach.
 - Payment overlays only enter success after server verification; client-owned, cleaned-up timers sequence the tick, clipped vector character and dismissal without changing payment grants.
+
+- City Wreck 3D uses PlayCanvas rendering with a fixed-step cannon-es world; React only receives throttled HUD snapshots so physics stays independent of UI renders.
+- City Wreck dev previews expose window.__game with getState, sim, fire, setWeapon, setVehicle and setGraphicsMode; reuse these for deterministic software-renderer checks.

@@ -126,10 +126,10 @@ export class CityWreckEngine {
   private flashLights: FlashLight[] = [];
 
   private materials: Record<string, pc.StandardMaterial> = {};
-  private glassShardMat!: pc.StandardMaterial;
-  private fireMat!: pc.StandardMaterial;
-  private smokeMat!: pc.StandardMaterial;
-  private sparkMat!: pc.StandardMaterial;
+  private glassShardMat = new pc.StandardMaterial();
+  private fireMat = new pc.StandardMaterial();
+  private smokeMat = new pc.StandardMaterial();
+  private sparkMat = new pc.StandardMaterial();
   private vehiclePaintMats: pc.StandardMaterial[] = [];
 
   // Player state
@@ -153,6 +153,7 @@ export class CityWreckEngine {
   private hudTimer = 0;
   private simAccum = 0;
   private destroyed = false;
+  private paused = false;
 
   public input: InputState = {
     forward: false,
@@ -230,7 +231,7 @@ export class CityWreckEngine {
       }
     });
 
-    this.exposeDebugHandle();
+    if (import.meta.env.DEV) this.exposeDebugHandle();
   }
 
   private setupLightingAndEnvironment(): void {
@@ -858,6 +859,11 @@ export class CityWreckEngine {
     this.emitHud();
   }
 
+  public setPaused(paused: boolean): void {
+    this.paused = paused;
+    if (paused) Object.assign(this.input, { forward: false, backward: false, left: false, right: false, firing: false, brake: false, joyX: 0, joyY: 0 });
+  }
+
   public setWeapon(id: WeaponId): void {
     this.activeWeapon = id;
     this.emitHud();
@@ -1232,6 +1238,11 @@ export class CityWreckEngine {
       }
     }
 
+    for (const flash of this.flashLights) flash.entity.destroy();
+    this.flashLights = [];
+    this.weaponCooldown = 0;
+    this.shakeIntensity = 0;
+    this.simAccum = 0;
     this.score = 0;
     this.tonnageDestroyed = 0;
     this.glassShattered = 0;
@@ -1255,7 +1266,7 @@ export class CityWreckEngine {
   }
 
   private update(rawDt: number): void {
-    if (this.destroyed) return;
+    if (this.destroyed || this.paused) return;
     const dt = Math.min(rawDt, 0.05);
 
     this.fpsAccum += rawDt;
@@ -1664,6 +1675,8 @@ export class CityWreckEngine {
   public dispose(): void {
     this.destroyed = true;
     this.resizeObserver?.disconnect();
+    this.audio.dispose();
+    if (import.meta.env.DEV) delete (window as unknown as Record<string, unknown>)["__game"];
     this.app.destroy();
   }
 }

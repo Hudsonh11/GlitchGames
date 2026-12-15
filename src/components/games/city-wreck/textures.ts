@@ -245,6 +245,11 @@ export class DestructionAudio {
   private ctx: AudioContext | null = null;
   public muted = false;
 
+  dispose(): void {
+    if (this.ctx) void this.ctx.close().catch(() => {});
+    this.ctx = null;
+  }
+
   private ensureCtx(): AudioContext | null {
     if (this.muted) return null;
     if (!this.ctx && typeof window !== 'undefined') {
