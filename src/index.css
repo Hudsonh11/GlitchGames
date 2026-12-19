@@ -994,3 +994,10 @@ a:hover .brand-logo { animation: brand-nod .5s ease-out; }
 @media (max-width: 639px) { .game-frame-content { padding: .5rem; } .site-brand-banner { padding-top: 5rem; } }
 @media (prefers-reduced-motion: reduce) { .site-brand-banner, a:hover .brand-logo { animation: none; } }
 .reduce-motion .site-brand-banner, .reduce-motion a:hover .brand-logo { animation: none; }
+
+/* Keep secondary floating decorations out of the way of active conversations/notices. */
+body:has(button[aria-label="Close assistant"]) .back-to-top,
+body:has(.storage-notice) .page-mascot { display: none; }
+@media (max-width: 639px) {
+  .page-mascot { bottom: max(1rem, env(safe-area-inset-bottom)); }
+}

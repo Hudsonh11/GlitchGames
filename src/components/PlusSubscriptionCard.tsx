@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { Zap, Coins, Gem, Crown, Sparkles, Gift, Shield, Star, LifeBuoy, Loader2, Check, Palette, Award, Rocket, Trophy, Headphones, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -235,6 +236,7 @@ const PlusSubscriptionCard: React.FC<Props> = ({ status }) => {
           )}
         </Button>
       )}
+      <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Renews at £5.99/month until cancelled. <Link to="/legal#subscriptions" className="text-primary hover:underline">Subscription terms</Link> · <Link to="/legal#privacy" className="text-primary hover:underline">Privacy</Link></p>
     </UltraCard>
   );
 };

@@ -20,6 +20,7 @@ import Social from "./pages/Social";
 import SupportDesk from "./pages/SupportDesk";
 import AgentHub from "@/components/support/AgentHub";
 import NotFound from "./pages/NotFound";
+import Legal from "./pages/Legal";
 import SupportBot from "@/components/SupportBot";
 import OnlineStatus from "@/components/OnlineStatus";
 import KeyboardShortcuts from "@/components/KeyboardShortcuts";
@@ -60,6 +61,7 @@ const App = () => (
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/social" element={<Social />} />
               <Route path="/support" element={<SupportDesk />} />
+              <Route path="/legal" element={<Legal />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>

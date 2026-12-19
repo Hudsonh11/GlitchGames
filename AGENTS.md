@@ -9,3 +9,5 @@
 
 - All game routes use GameFullscreenFrame for native fullscreen with a viewport fallback, keeping children mounted so toggling preserves play state.
 - Visible site branding imports owner-provided CDN asset pointers; the browser favicon is a separately sized local PNG.
+
+- The retired app-shell worker is replaced at /sw.js for a cleanup release; do not re-register it or cache unversioned assets, so returning users can receive current releases.

@@ -143,28 +143,28 @@ const SupportBot = () => {
       {isOpen && (
         <div className={cn(
           "fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-50 w-[min(380px,calc(100vw-2rem))] max-h-[min(560px,calc(100dvh-6.5rem))] flex flex-col overflow-hidden rounded-3xl",
-          "border-2 border-primary/30 bg-card/95 backdrop-blur-xl shadow-2xl",
+          "border border-border bg-card/95 backdrop-blur-xl shadow-2xl",
           "animate-in slide-in-from-bottom-6 fade-in zoom-in-95 duration-300"
         )}>
           {/* Header with gradient */}
           <div className="relative overflow-hidden rounded-t-3xl">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary via-secondary to-accent opacity-90" />
+            <div className="absolute inset-0 bg-primary" />
             <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background/20" />
             
             <div className="relative flex items-center gap-4 px-5 py-4">
               <div className="relative">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-background/20 backdrop-blur-sm border border-white/20">
-                  {mode === 'support' ? <Headphones className="h-7 w-7 text-white" /> : <Bot className="h-7 w-7 text-white" />}
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-background/20 backdrop-blur-sm border border-primary-foreground/20">
+                  {mode === 'support' ? <Headphones className="h-7 w-7 text-primary-foreground" /> : <Bot className="h-7 w-7 text-primary-foreground" />}
                 </div>
-                <div className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-success border-2 border-white animate-pulse" />
+                <div className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-success border-2 border-primary-foreground animate-pulse" />
               </div>
               
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-display font-bold text-lg text-white">{mode === 'support' ? 'Support Call' : 'Pixel'}</h3>
+                  <h3 className="font-display font-bold text-lg text-primary-foreground">{mode === 'support' ? 'Support Call' : 'Pixel'}</h3>
                   <Zap className="h-4 w-4 text-warning animate-pulse" />
                 </div>
-                <p className="text-xs text-white/80">{mode === 'support' ? 'Live voice support' : 'AI Gaming Assistant • Online'}</p>
+                <p className="text-xs text-primary-foreground/80">{mode === 'support' ? 'Live voice support' : 'AI Gaming Assistant • Online'}</p>
               </div>
 
               {mode === 'support' && (
@@ -173,7 +173,7 @@ const SupportBot = () => {
                   size="icon"
                   onClick={() => setMode('chat')}
                   aria-label="Back to Pixel chat"
-                  className="h-9 w-9 rounded-xl bg-white/10 hover:bg-white/20 text-white"
+                  className="h-9 w-9 rounded-xl bg-primary-foreground/10 hover:bg-primary-foreground/20 text-primary-foreground"
                 >
                   <ArrowLeft className="h-5 w-5" />
                 </Button>
@@ -183,7 +183,7 @@ const SupportBot = () => {
                 variant="ghost" 
                 size="icon" 
                 onClick={() => setIsOpen(false)}
-                className="h-9 w-9 rounded-xl bg-white/10 hover:bg-white/20 text-white"
+                className="h-9 w-9 rounded-xl bg-primary-foreground/10 hover:bg-primary-foreground/20 text-primary-foreground"
               >
                 <X className="h-5 w-5" />
               </Button>
@@ -213,8 +213,8 @@ const SupportBot = () => {
                       : 'bg-gradient-to-br from-primary to-secondary'
                   )}>
                     {msg.role === 'user' ? 
-                      <User className="h-5 w-5 text-white" /> : 
-                      <Bot className="h-5 w-5 text-white" />
+                      <User className="h-5 w-5 text-primary-foreground" /> : 
+                      <Bot className="h-5 w-5 text-primary-foreground" />
                     }
                   </div>
                   <div className={cn(
@@ -231,7 +231,7 @@ const SupportBot = () => {
               {isLoading && messages[messages.length - 1]?.role === 'user' && (
                 <div className="flex gap-3 animate-in slide-in-from-bottom-2 fade-in">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-secondary">
-                    <Bot className="h-5 w-5 text-white animate-pulse" />
+                    <Bot className="h-5 w-5 text-primary-foreground animate-pulse" />
                   </div>
                   <div className="rounded-2xl rounded-bl-md bg-muted/80 border border-border/50 px-5 py-4">
                     <div className="flex gap-1.5">

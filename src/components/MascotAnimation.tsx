@@ -26,7 +26,7 @@ const MascotAnimation = forwardRef<HTMLDivElement, Props>(({ slot, size = 120, c
   return (
     <div ref={ref} aria-hidden="true" className={cn("pointer-events-none select-none shrink-0", className)} style={{ width: size, height: size }}>
       {mascot.kind === "image" ? (
-        <img src={mascot.src} alt="" width={size} height={size} loading="eager" decoding="async" fetchPriority="high" className="h-full w-full object-contain" draggable={false} />
+        <img src={mascot.src} alt="" width={size} height={size} loading="eager" decoding="async" className="h-full w-full object-contain" draggable={false} />
       ) : data ? (
         <LottieBox data={data} autoplay={!reduced} />
       ) : null}

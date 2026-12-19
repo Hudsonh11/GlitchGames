@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import {
   Volume2, VolumeX, Bell, Shield, Palette, HelpCircle,
   Monitor, Moon, Sun, Zap, Eye, Languages, Download, Trash2,
@@ -162,6 +162,7 @@ const Settings: React.FC = () => {
             <p className="text-muted-foreground">Tune your experience</p>
           </div>
 
+          <div className="mb-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground"><Link to="/legal#privacy" className="hover:text-primary">Privacy policy</Link><Link to="/legal#cookies" className="hover:text-primary">Cookies & storage</Link><Link to="/legal#terms" className="hover:text-primary">Terms of service</Link></div>
           <Tabs defaultValue="account" className="w-full">
             <TabsList className="grid w-full grid-cols-3 sm:grid-cols-6 mb-6 h-auto">
               <TabsTrigger value="account" className="flex flex-col gap-1 py-2"><User className="w-4 h-4" /><span className="text-xs">Account</span></TabsTrigger>

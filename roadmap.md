@@ -9,7 +9,7 @@
 
 # News box
 - [x] Remove the announcements/news box from the home page entirely and delete its component.
-- [ ] Optional: remove the admin CMS "News" publishing tab now that nothing displays it (awaiting owner's call).
+- [x] Confirm the admin CMS News tab is removed.
 
 - [x] Admins get Plus free: Subscribe skips Stripe, shows processing + celebration
 
@@ -34,10 +34,10 @@
 
 # Custom fonts
 - [x] Revert the site to its standard fonts: Space Grotesk for headings, brand, scores and labels, DM Sans for body text.
-- [ ] Optional: re-introduce custom lettering later from the Glitch Loop kit if the owner wants it back.
+
 
 # Legal pages & links
-- [ ] Create a dedicated, detailed Legal page (Terms of Service, Privacy Policy, Cookie Notice, Subscription & Billing Terms) and link it from account/login, settings, subscription checkout, and footer.
+- [x] Create detailed legal, privacy, storage and subscription sections and link them from login, settings, Plus and footer.
 
 # City Wreck 3D
 - [x] Connect the PlayCanvas city game, HUD, minimap, weapons, vehicles and touch controls.
@@ -49,3 +49,11 @@
 - [x] Simplify homepage discovery and add restrained UI motion.
 - [x] Add a shared fullscreen control to every playable game without changing game rules.
 - [ ] Verify desktop/mobile branding and fullscreen entry/exit.
+
+# Current finishing pass
+- [x] Add detailed legal information and links from accounts, settings, Plus and footer.
+- [x] Confirm the unused Admin News tab is already removed.
+- [x] Polish mobile/desktop spacing and overlapping floating UI.
+- [x] Replace the stale app-cache worker for a cleanup release, preserving home-screen installation.
+- [ ] Verify changes in the browser and check build errors.
+- [x] Add Hudson’s Apps and the owner’s approved public legal email.

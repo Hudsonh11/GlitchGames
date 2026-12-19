@@ -48,6 +48,7 @@ export const SLOT_HOMES: Record<string, string> = {
   "page:recovery": "cyber-gem",
   "page:reset-password": "heart",
   "page:social": "retro-ufo",
+  "page:legal": "level-shield",
   "page:support": "cyber-radar",
   "page:not-found": "portal",
   boot: "arcade",

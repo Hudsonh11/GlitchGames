@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useGame } from '@/contexts/GameContext';
 import { useToast } from '@/hooks/use-toast';
+import brandLogo from "@/assets/glitch-games-logo.png.asset.json";
 import Seo from '@/components/Seo';
 
 const Login: React.FC = () => {
@@ -112,20 +113,18 @@ const Login: React.FC = () => {
       {/* Background Effects */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse-glow" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-pulse-glow" style={{ animationDelay: '1s' }} />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-pulse-glow" />
       </div>
 
       <div className="w-full max-w-md relative z-10">
         {/* Logo */}
         <Link to="/" className="flex items-center justify-center gap-3 mb-8">
-          <div className="w-12 h-12 rounded-xl bg-gradient-hero flex items-center justify-center shadow-neon-cyan">
-            <Gamepad2 className="w-7 h-7 text-primary-foreground" />
-          </div>
+          <img src={brandLogo.url} alt="Glitch Games logo" className="w-12 h-12 object-contain" />
           <span className="font-display text-2xl font-bold text-gradient">GLITCH GAMES</span>
         </Link>
 
         {/* Form Card */}
-        <div className="p-8 rounded-2xl bg-card border border-border shadow-2xl">
+        <div className="p-5 sm:p-8 rounded-2xl bg-card border border-border shadow-2xl">
           <h1 className="font-display text-2xl font-bold text-center mb-2">
             {isLogin ? 'Welcome Back!' : 'Create Account'}
           </h1>
@@ -226,6 +225,8 @@ const Login: React.FC = () => {
           )}
 
 
+
+          <p className="mt-6 text-xs text-center leading-relaxed text-muted-foreground">Read our <Link to="/legal#terms" className="text-primary hover:underline">Terms of service</Link> and <Link to="/legal#privacy" className="text-primary hover:underline">Privacy policy</Link> before creating an account.</p>
 
           {/* Info */}
           <div className="mt-6 p-4 rounded-xl bg-muted/50 border border-border">

@@ -42,14 +42,14 @@ const InstallPrompt: React.FC = () => {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-4 sm:w-80 z-[60] animate-fade-in">
+    <div className="fixed bottom-20 left-4 right-4 sm:left-6 sm:right-auto sm:w-80 z-[60] animate-fade-in">
       <div className="rounded-2xl border border-border bg-card/95 backdrop-blur-xl shadow-glow p-4 flex items-start gap-3">
         <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center shrink-0">
           <Download className="w-5 h-5 text-primary-foreground" />
         </div>
         <div className="flex-1 min-w-0">
           <p className="font-display font-bold text-sm">Install Glitch Games</p>
-          <p className="text-xs text-muted-foreground mb-2">Play offline, faster launches.</p>
+          <p className="text-xs text-muted-foreground mb-2">Keep your favourite arcade on your home screen.</p>
           <div className="flex gap-2">
             <Button size="sm" variant="gaming" onClick={install} className="flex-1">Install</Button>
             <Button size="sm" variant="ghost" onClick={dismiss}>Later</Button>

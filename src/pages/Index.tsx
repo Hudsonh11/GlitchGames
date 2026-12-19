@@ -456,7 +456,7 @@ const Index: React.FC = () => {
           />
         ))}
         <div className="feature-scrim absolute inset-0 pointer-events-none" />
-        <div className="container mx-auto relative z-10 px-4 sm:px-8 flex flex-col justify-end sm:justify-center min-h-[360px] sm:min-h-[340px] py-8 sm:py-10">
+        <div className="container mx-auto max-w-6xl relative z-10 px-4 sm:px-8 flex flex-col justify-end sm:justify-center min-h-[360px] sm:min-h-[340px] py-8 sm:py-10">
           <div className={`transition-all duration-300 ${heroFading ? 'opacity-0 translate-y-3' : 'opacity-100 translate-y-0'}`}>
             <div className="flex items-center gap-2 mb-5 text-hero-muted text-xs"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> GLITCH GAMES <span className="opacity-50">/</span> FEATURED PICK</div>
             <h1 className="font-display text-4xl sm:text-5xl font-bold text-hero-foreground mb-4">{hero.title}<span className="text-primary">.</span></h1>
@@ -483,7 +483,7 @@ const Index: React.FC = () => {
         </div>
       </section>
       <section className="px-4 py-6 border-b border-border/60">
-        <div className="container mx-auto flex flex-wrap items-center justify-between gap-4">
+        <div className="container mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-4">
           <div><p className="font-display font-semibold text-lg">{isLoggedIn && user ? `Welcome back, ${user.username}` : 'Your next favourite starts here'}</p><p className="text-xs text-muted-foreground mt-1">Arcade classics, new challenges, and a little friendly competition.</p></div>
           <QuickPlayButton games={games} isLoggedIn={isLoggedIn} />
         </div>

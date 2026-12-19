@@ -8,12 +8,12 @@ const Footer = () => (
   <footer className="border-t border-border/50 bg-card/30 backdrop-blur-sm mt-16">
     <div className="container mx-auto max-w-6xl px-4 py-12">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-2 mb-4">
             <img src={brandLogo.url} alt="Glitch Games logo" width={40} height={40} className="h-10 w-10 object-contain" />
             <span className="font-display font-bold">Glitch Games</span>
           </div>
-          <p className="text-sm text-muted-foreground">The ultimate free-to-play arcade gaming platform with 50+ games.</p>
+          <p className="text-sm text-muted-foreground">Your next favourite game is one click away.</p>
         </div>
         <div>
           <h4 className="font-display font-bold text-sm mb-3">Play</h4>
@@ -34,6 +34,8 @@ const Footer = () => (
         <div>
           <h4 className="font-display font-bold text-sm mb-3">More</h4>
           <div className="space-y-2 text-sm text-muted-foreground">
+            <Link to="/legal" className="block hover:text-foreground transition-colors">Legal & Privacy</Link>
+            <Link to="/legal#subscriptions" className="block hover:text-foreground transition-colors">Subscription Terms</Link>
             <ChangelogModal />
             <p className="text-xs">v2.5.0</p>
           </div>
